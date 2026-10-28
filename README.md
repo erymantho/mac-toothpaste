@@ -11,18 +11,36 @@ Native Swift, no third-party dependencies, ~2.7 MB.
 
 ## Install
 
-Four commands. The whole thing takes a few minutes, most of it waiting for the
-toolchain.
+Two steps. The whole thing takes a few minutes, most of it waiting for the toolchain.
+
+**1. The Swift toolchain**, if you don't have it yet:
 
 ```sh
-xcode-select --install     # Swift toolchain, if you don't have it yet
-git clone https://github.com/erymantho/mac-toothpaste.git && cd mac-toothpaste
-make cert                  # one-time: creates a local signing certificate
-make install               # builds, installs to ~/Applications, launches it
+xcode-select --install
 ```
+
+This returns at once and opens an installer window, which can appear *behind* Terminal.
+Click **Install** there and wait until it says the software was installed. Anything run
+before that only asks for the tools again: on a new Mac even `git` is part of them.
+`git --version` printing a version number means you are ready.
+
+**2. Clone, sign, build:**
+
+```sh
+git clone https://github.com/erymantho/mac-toothpaste.git && cd mac-toothpaste
+make cert
+make install
+```
+
+`make cert` creates a local signing certificate, once per Mac. `make install` builds the
+app, puts it in `~/Applications` and starts it.
 
 Then grant **Accessibility** when the app asks. It explains why and links straight to
 the right settings pane.
+
+The blocks carry no comments on purpose: zsh, the default shell, does not treat `#` as a
+comment when you type or paste a command, so it would hand the rest of the line to the
+command as arguments.
 
 ### Why the certificate step
 
